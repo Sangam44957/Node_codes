@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        table { border-collapse: collapse; margin: 10px 0; }
+        th, td { border: 1px solid black; padding: 8px; }
+        input, button { padding: 5px; margin: 3px; }
+    </style>
+</head>
+<body>
+    <h2>Inventory Management</h2>
+    
+    <input id="product" placeholder="Product Name">
+    <input id="quantity" type="number" placeholder="Quantity">
+    <button onclick="update()">Update Quantity</button>
+    <p id="msg"></p>
+    
+    <table>
+        <thead><tr><th>Product</th><th>Quantity</th></tr></thead>
+        <tbody id="data"></tbody>
+    </table>
+    <button onclick="load()">Refresh</button>
+
+    <script>
+        const load = async () => {
+            const res = await fetch('/products');
+            const items = await res.json();
+            document.getElementById('data').innerHTML = 
+                items.map(i => `<tr><td>${i.product}</td><td>${i.quantity}</td></tr>`).join('');
+        };
+
+        const update = async () => {
+            const product = document.getElementById('product').value;
+            const quantity = Number(document.getElementById('quantity').value);
+            await fetch('/update', {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ product, quantity })
+            });
+            document.getElementById('msg').innerText = 'Updated!';
+            load();
+        };
+
+        load();
+    </script>
+</body>
+</html>

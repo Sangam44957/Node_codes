@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management</title>
+</head>
+<body>
+    <h1>Student Management System</h1>
+    
+    <form id="studentForm">
+        <input type="number" id="id" placeholder="ID" required>
+        <input type="text" id="name" placeholder="Name" required>
+        <input type="text" id="address" placeholder="Address" required>
+        <input type="number" id="cgpa" placeholder="CGPA" step="0.01" required>
+        <button type="submit">Add Student</button>
+    </form>
+    
+    <div id="students"></div>
+    
+    <script>
+        const form = document.getElementById('studentForm');
+        const studentsDiv = document.getElementById('students');
+        
+        // Load students on page load
+        loadStudents();
+        
+        // Add student
+        form.onsubmit = async (e) => {
+            e.preventDefault();
+            const data = {
+                id: document.getElementById('id').value,
+                name: document.getElementById('name').value,
+                address: document.getElementById('address').value,
+                cgpa: document.getElementById('cgpa').value
+            };
+            
+            await fetch('/students', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(data)
+            });
+            
+            form.reset();
+            loadStudents(); // Refresh list
+        };
+        
+        // Load students
+        async function loadStudents() {
+            const response = await fetch('/students');
+            const students = await response.json();
+            
+            studentsDiv.innerHTML = students.map(s => 
+                `<div>ID: ${s.id}, Name: ${s.name}, Address: ${s.address}, CGPA: ${s.cgpa} 
+                <button onclick="deleteStudent(${s.id})">Delete</button></div>`
+            ).join('');
+        }
+        
+        // Delete student
+        async function deleteStudent(id) {
+            await fetch(`/students/${id}`, {method: 'DELETE'});
+            loadStudents(); // Refresh list
+        }
+    </script>
+</body>
+</html>

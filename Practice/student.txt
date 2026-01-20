@@ -1,0 +1,3 @@
+Reg No: 12345
+Name: Student Name
+Grade: A

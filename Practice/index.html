@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Socket.io Client</title>
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+    <h2>Socket.io Client - Student Details</h2>
+    <p>Connected to server. Check server console for student details.</p>
+    <h3>Odd Visitor Notifications:</h3>
+    <div id="visitors"></div>
+
+    <script>
+        const socket = io();
+        
+        socket.on('oddVisitor', (count) => {
+            const div = document.getElementById('visitors');
+            div.innerHTML += `<p> Visitor #${count} connected (ODD count!)</p>`;
+        });
+    </script>
+</body>
+</html>

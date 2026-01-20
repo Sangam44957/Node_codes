@@ -1,0 +1,9 @@
+name,email,department,salary
+John Doe,john@company.com,IT,60000
+Jane Smith,jane@company.com,HR,45000
+Mike Johnson,mike@company.com,Finance,75000
+Sarah Wilson,sarah@company.com,IT,55000
+Bob Brown,,Marketing,40000
+Alice Davis,alice@company.com,IT,80000
+Tom Miller,tom@company.com,,65000
+Lisa Garcia,lisa@company.com,Sales,52000

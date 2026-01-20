@@ -1,0 +1,3 @@
+Name: Bob, Percentage: 69%
+Name: Alice, Percentage: 82.6%
+Name: Charlie, Percentage: 90%

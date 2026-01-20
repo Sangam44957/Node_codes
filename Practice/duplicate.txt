@@ -1,0 +1,7 @@
+This is a sample text file for analysis. It contains multiple sentences and paragraphs.
+
+The first paragraph has several sentences. Each sentence ends with a period. This helps in counting sentences accurately.
+
+This is the second paragraph. It demonstrates how paragraphs are separated by blank lines. The text analysis will count words, sentences, and paragraphs.
+
+Final paragraph here. It contains the last set of sentences for our analysis.utf-8

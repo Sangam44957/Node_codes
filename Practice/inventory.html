@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Inventory Management</title>
+</head>
+<body>
+    <h1>Inventory Management System</h1>
+    
+    <h3>Add Product</h3>
+    <input type="text" id="product" placeholder="Product Name">
+    <input type="number" id="quantity" placeholder="Quantity">
+    <button onclick="addProduct()">Add Product</button>
+    
+    <h3>Update Product</h3>
+    <input type="text" id="updateProduct" placeholder="Product Name">
+    <input type="number" id="updateQuantity" placeholder="New Quantity">
+    <button onclick="updateProduct()">Update Product</button>
+    
+    <h3>Delete Product</h3>
+    <input type="text" id="deleteProduct" placeholder="Product Name">
+    <button onclick="deleteProduct()">Delete Product</button>
+    
+    <h3>Products List</h3>
+    <button onclick="getProducts()">Refresh Products</button>
+    <div id="products"></div>
+    
+    <script>
+        async function addProduct() {
+            const product = document.getElementById('product').value;
+            const quantity = document.getElementById('quantity').value;
+            await fetch('/products', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({product, quantity: parseInt(quantity)})
+            });
+            getProducts();
+        }
+        
+        async function updateProduct() {
+            const product = document.getElementById('updateProduct').value;
+            const quantity = document.getElementById('updateQuantity').value;
+            await fetch('/update', {
+                method: 'PUT',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({product, quantity: parseInt(quantity)})
+            });
+            getProducts();
+        }
+        
+        async function deleteProduct() {
+            const product = document.getElementById('deleteProduct').value;
+            await fetch('/delete', {
+                method: 'DELETE',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({product})
+            });
+            getProducts();
+        }
+        
+        async function getProducts() {
+            const response = await fetch('/products');
+            const products = await response.json();
+            document.getElementById('products').innerHTML = 
+                products.map(p => `<p>${p.product}: ${p.quantity}</p>`).join('');
+        }
+        
+        getProducts(); // Load products on page load
+    </script>
+</body>
+</html>

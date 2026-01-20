@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Question 4 - Text Analysis & Pending Tasks</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .section { margin: 20px 0; padding: 15px; border: 1px solid #ccc; }
+        button { padding: 10px; margin: 5px; cursor: pointer; }
+        #results { margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Question 4 Solution</h1>
+    
+    <div class="section">
+        <h2>Part A: Text Analysis</h2>
+        <button onclick="analyzeText()">Analyze notes.txt</button>
+        <div id="analysis-results"></div>
+    </div>
+    
+    <div class="section">
+        <h2>Part B: Pending Tasks</h2>
+        <button onclick="loadPendingTasks()">Load Pending Tasks</button>
+        <div id="pending-tasks"></div>
+    </div>
+
+    <script>
+        async function analyzeText() {
+            const response = await fetch('/analyze');
+            const data = await response.json();
+            document.getElementById('analysis-results').innerHTML = `
+                <h3>Text Analysis Results:</h3>
+                <p>Words: ${data.words}</p>
+                <p>Sentences: ${data.sentences}</p>
+                <p>Paragraphs: ${data.paragraphs}</p>
+            `;
+        }
+
+        async function loadPendingTasks() {
+            const response = await fetch('/pending-tasks');
+            const tasks = await response.json();
+            const html = tasks.map(task => `
+                <div style="border: 1px solid #ddd; padding: 10px; margin: 5px;">
+                    <strong>${task.title}</strong> - Status: ${task.status}
+                </div>
+            `).join('');
+            document.getElementById('pending-tasks').innerHTML = `
+                <h3>Pending Tasks:</h3>
+                ${html}
+            `;
+        }
+    </script>
+</body>
+</html>

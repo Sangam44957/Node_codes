@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Manager</title>
+</head>
+<body>
+    <h1>Task Management System</h1>
+    
+    <h3>Add Task</h3>
+    <input type="text" id="title" placeholder="Task Title">
+    <button onclick="addTask()">Add Task</button>
+    
+    <h3>Tasks List</h3>
+    <button onclick="getTasks()">Refresh Tasks</button>
+    <button onclick="deleteCompleted()">Delete Completed Tasks</button>
+    <div id="tasks"></div>
+    
+    <script>
+        async function addTask() {
+            const title = document.getElementById('title').value;
+            await fetch('/tasks', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({title, completed: false})
+            });
+            getTasks();
+        }
+        
+        async function getTasks() {
+            const response = await fetch('/tasks');
+            const tasks = await response.json();
+            document.getElementById('tasks').innerHTML = 
+                tasks.map(t => `
+                    <div>
+                        <span style="${t.completed ? 'text-decoration: line-through' : ''}">${t.title}</span>
+                        <button onclick="toggleTask('${t._id}', ${!t.completed})">${t.completed ? 'Undo' : 'Complete'}</button>
+                        <button onclick="deleteTask('${t._id}')">Delete</button>
+                    </div>
+                `).join('');
+        }
+        
+        async function toggleTask(id, completed) {
+            await fetch('/tasks', {
+                method: 'PUT',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({id, completed})
+            });
+            getTasks();
+        }
+        
+        async function deleteTask(id) {
+            await fetch('/tasks', {
+                method: 'DELETE',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({id})
+            });
+            getTasks();
+        }
+        
+        async function deleteCompleted() {
+            await fetch('/completed', {method: 'DELETE'});
+            getTasks();
+        }
+        
+        getTasks(); // Load tasks on page load
+    </script>
+</body>
+</html>
